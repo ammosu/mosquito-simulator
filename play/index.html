@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10162e">
+<link rel="canonical" href="https://ammosu.github.io/mosquito-simulator/play/">
+<meta name="description" content="在耳邊嗡嗡叫、搔鼻子，再閃過迎面而來的巴掌。你能在電蚊拍下逃生嗎？手機、電腦都能直接玩。">
+<meta property="og:site_name" content="Mosquito Simulator">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://ammosu.github.io/mosquito-simulator/play/">
+<meta property="og:title" content="蚊子模擬器｜凌晨三點，換你當那隻蚊子">
+<meta property="og:description" content="在耳邊嗡嗡叫、搔鼻子，再閃過迎面而來的巴掌。你能在電蚊拍下逃生嗎？手機、電腦都能直接玩。">
+<meta property="og:image" content="https://ammosu.github.io/mosquito-simulator/play/cover.jpg">
+<meta property="og:image:secure_url" content="https://ammosu.github.io/mosquito-simulator/play/cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="蚊子模擬器遊戲畫面，一隻蚊子正飛向熟睡的人，枕邊還有一隻貓。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="蚊子模擬器｜凌晨三點，換你當那隻蚊子">
+<meta name="twitter:description" content="在耳邊嗡嗡叫、搔鼻子，再閃過迎面而來的巴掌。你能在電蚊拍下逃生嗎？手機、電腦都能直接玩。">
+<meta name="twitter:image" content="https://ammosu.github.io/mosquito-simulator/play/cover.jpg">
+<meta name="twitter:image:alt" content="蚊子模擬器遊戲畫面，一隻蚊子正飛向熟睡的人，枕邊還有一隻貓。">
+<title>蚊子模擬器 · Mosquito Simulator</title>
+<link rel="stylesheet" href="../game-efdb04c.css">
+</head>
+<body data-state="title">
+<canvas id="scene" aria-label="月光下的臥室，飛往手腕、前臂和臉頰吸血"></canvas>
+<div id="announce" class="sr" role="status" aria-atomic="true"></div>
+<div id="urgent" class="sr" role="alert" aria-atomic="true"></div>
+<div id="graphics" role="status">正在恢復畫面，遊戲進度已保留</div>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 1C10 6 4 11 4 15a8 8 0 0 0 16 0c0-4-6-9-8-14Z"/><path d="M8 15q0 3 3 4" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 22 3 13C-4 5 6-2 12 5 18-2 28 5 21 13Z"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path d="M16 8q4 4 0 8M19 4q8 8 0 16" class="wave"/><path class="mute" d="m16 9 6 6m-6 0 6-6"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 15.2A10 10 0 0 1 8.8 3 10 10 0 1 0 21 15.2M17 1l1.3 4.6L23 7l-4.7 1.4L17 13l-1.4-4.6L11 7l4.6-1.4Z"/></symbol>
+<symbol id="alarm" viewBox="0 0 24 24">
+ <path d="M1 6Q3 0 8 2L1 8M23 6Q21 0 16 2L23 8"/>
+ <g stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2M7 20l-1 2m11-2 1 2"/>
+ </g>
+</symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 1 3.27 6.78L23 9l-5.55 5.37L18.8 22 12 18.4 5.2 22l1.35-7.63L1 9l7.73-1.22Z"/></symbol>
+<radialGradient id="phaseGold" cx=".65" cy=".32" r=".74"><stop stop-color="#fffadc"/><stop offset=".74" stop-color="#ffd482"/><stop offset="1" stop-color="#c67d45"/></radialGradient>
+<pattern id="craters" patternUnits="userSpaceOnUse" width="28" height="28"><g fill="#863d18" opacity=".24">
+ <circle cx="10" cy="9" r="3.7"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="14" r="1.7"/><circle cx="17" cy="19" r="3.1"/><circle cx="21" cy="15" r="1.8"/>
+</g></pattern>
+</defs></svg>
+<div id="shade"></div>
+<div id="veil"></div>
+<div id="safe">
+<section id="title">
+<div class="kicker"><svg><use href="#moon"/></svg>MOSQUITO SIMULATOR</div>
+<h1>蚊子模擬器</h1>
+<div id="chapters" role="group" aria-label="選擇夜晚"></div>
+<div id="modes" role="group" aria-label="選擇玩法" hidden>
+ <button id="classic">一般夜襲</button>
+ <button id="trial"><svg><use href="#alarm"/></svg>鬧鐘競速<span></span></button>
+</div>
+<div id="routes" hidden role="group" aria-label="選擇連飛路線">
+ <div id="phases"></div>
+ <div><b></b><small></small></div>
+</div>
+<p id="brief">趁她熟睡，吸滿三滴血，平安飛離床邊。</p>
+<div id="launch"><button class="main" id="start"><span class="triangle"></span><span id="startLabel">開始夜襲</span><kbd>Enter</kbd></button>
+<button id="chaos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9Z"/><path d="M16 8.5q3 3.500 0 7M18.500 5q6 7 0 14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg><span>惡作劇模式</span></button>
+<button id="collection" class="glass" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#star"/></svg><span></span></button></div>
+</section>
+<div id="hud">
+<div id="lives" role="img" class="glass"></div>
+<div id="task" class="glass"><span id="objective"></span><span id="blood" role="img"></span></div>
+<div id="points" role="group"><small>第一夜</small><b id="score">0000</b></div>
+<div id="watch" hidden><div><svg><use href="#alarm"/></svg><b></b></div><small></small></div>
+<div id="targets"></div>
+<div id="meter"><div id="progress" role="progressbar" aria-label="吸血進度"></div><i></i><strong id="percent"></strong><span id="spot"></span><button id="bonus" disabled></button></div>
+<div id="danger">
+ <svg viewBox="0 0 24 24" aria-hidden="true">
+  <path class="palm" d="M5 13V5a1.6 1.6 0 0 1 3.2 0v6H9V3a1.6 1.6 0 0 1 3.2 0v8h.8V4a1.6 1.6 0 0 1 3.2 0v8h.8V7a1.6 1.6 0 0 1 3.2 0v8a7.6 7.6 0 0 1-13.1 5L1.6 14a1.75 1.75 0 0 1 2.5-2.45Z"/>
+  <path class="bolt" d="M14 1 3 14h7L8 23 21 9h-8Z"/>
+  <path class="check" d="m3 12 6 6L21 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+ </svg>
+ <b></b><strong></strong><div><i></i></div>
+ <span id="moonCue"></span>
+</div>
+<div id="notice"></div>
+<div id="hint" class="glass"></div>
+<div id="keys"><span><kbd>WASD</kbd> 飛行</span><span id="pick"><kbd>滑鼠</kbd> 選落點</span><span><kbd id="actionKey">空白鍵</kbd> <span id="actionName">靠近並吸血</span></span><span><kbd id="dashKey">Shift</kbd> 閃避</span><span id="crossKeys"><kbd>A</kbd><kbd>D</kbd> 追月</span></div>
+<div id="touch">
+<div id="stick"><i></i></div>
+<button id="dodge" aria-keyshortcuts="Shift">閃避</button><button id="feed" aria-keyshortcuts="Space"><svg><use href="#drop"/></svg><span>長按</span></button>
+</div>
+<div id="chaosHud">
+<div id="chaosLife" class="glass" role="img"></div>
+<div id="chaosScore"><b id="chaosPoints">0</b><small id="chaosCombo"></small></div>
+<div id="chaosPerks" role="img" hidden></div>
+<div id="chaosPerils"><span data-id="fan" hidden>風扇<i></i></span><span data-id="ac" hidden>寒氣<i></i></span><span data-id="cat" hidden>貓咪<i></i></span><span data-id="mist" hidden>毒霧<i></i></span><span data-id="web" hidden>蛛網<i></i></span><span data-id="lamp" hidden>燈熱<i></i></span></div>
+<button id="sense" aria-pressed="false" aria-keyshortcuts="F" aria-label="熱感"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c1 4 5.500 5.800 5.500 11a5.500 5.500 0 0 1-11 0c0-2.200 1-3.500 2-4.600.3 1.500 1 2.200 1.800 2.500C9.800 8 10.500 5 12 2.500Z"/><path d="M2.500 10.500v6M21.500 10.500v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>熱感</span><kbd>F</kbd></button>
+<div id="mutter" hidden></div>
+<div id="chaosPin" hidden><i></i><span></span></div>
+<button id="limelight" aria-keyshortcuts="8" aria-label="去燈光裡演影子戲" hidden><kbd>8</kbd><span>燈影怪獸</span></button>
+<div id="chaosTop">
+<div id="chaosMood" class="glass"><div><b id="chaosStage">熟睡中</b><span>怒氣 <strong id="anger">0</strong>%</span><small id="chaosClock">03:00</small></div>
+<div id="angerBar" role="progressbar" aria-label="怒氣" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+<div id="chaosGoal">天亮前把她吵醒，先去耳邊嗡嗡叫</div></div>
+<div id="chaosWarn" hidden><b></b><strong></strong><i></i></div>
+<div id="chaosPop" hidden><b></b><small></small></div>
+</div>
+<div id="chaosBottom">
+<div id="chaosHint" class="glass"></div>
+<div id="chaosDock" role="group" aria-label="惡作劇目標"></div>
+<div id="chaosKeys"><span><kbd>WASD</kbd> 飛行</span><span><kbd>空白鍵</kbd> 搗蛋</span><span><kbd>Shift</kbd> 閃避</span><span><kbd>1–7</kbd> 換目標</span><span><kbd>F</kbd> 熱感</span></div>
+</div>
+<div id="chaosDraft" role="group" aria-labelledby="draftTitle" hidden><b id="draftTitle">蚊子突變！選一項</b><div></div><small></small></div>
+</div>
+</div>
+<div id="reel" hidden><b>今晚最精彩</b><span></span></div>
+<section id="result">
+<div class="kicker"><svg><use href="#moon"/></svg><span id="outcome"></span></div>
+<h2></h2>
+<p id="stats"></p>
+<div id="awards"></div>
+<div id="record"></div>
+<p id="tip"></p>
+<div id="actions"><button id="next" class="main"></button><button class="main" id="again"></button><button class="glass" id="card" hidden>存戰報圖片</button><button class="glass" id="book" aria-haspopup="dialog" hidden>圖鑑</button></div>
+</section>
+<button class="glass" id="home">‹　回主畫面</button>
+<div id="buttons"><button id="gold" class="glass" hidden>月光金翼</button>
+<button id="guide" class="glass" aria-label="教學與設定" aria-keyshortcuts="H" aria-haspopup="dialog" title="教學與設定 (H)">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 .5M5 13l4 .5m6-4L19 9m-4 4.5 4-.5"/></svg>
+ <span>教學與設定</span>
+</button>
+<button id="audio" class="glass" aria-keyshortcuts="M" aria-label="關閉音效"><svg><use href="#volume"/></svg></button>
+<button id="pause" class="glass" aria-label="暫停" aria-keyshortcuts="Escape P"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button></div>
+</div>
+<dialog id="manual" aria-labelledby="guideTitle">
+ <header><svg><use href="#moon"/></svg><h3 id="guideTitle">教學與設定</h3>
+  <button id="jumpTo" class="glass">設定 ↓</button>
+  <button id="closeGuide" autofocus aria-label="關閉教學與設定"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+ </header>
+ <div class="pages" tabindex="0" role="region" aria-label="操作說明與偏好">
+  <div class="school">
+  <h4>三步學會夜襲</h4>
+  <ol id="lessons">
+   <li><b>吸血</b><span></span></li>
+   <li><b>閃避</b><span></span></li>
+   <li><b>飛離</b><span></span></li>
+  </ol>
+  <button id="practice" class="main"><span class="triangle"></span>新手試飛<span>不限時</span></button>
+  <button id="drill" class="glass"><svg><use href="#moon"/></svg>閃避特訓<span>三次拍擊</span></button>
+  <p id="strategy"></p>
+  <div id="audition">
+   <h4>聽音辨位</h4>
+   <div class="samples">
+    <button class="glass" id="handSound">手掌</button>
+    <button class="glass" id="zapSound">電蚊拍</button>
+    <button class="glass" id="listen">追月音</button>
+   </div>
+   <small id="listenNote" role="status"></small>
+  </div>
+  </div>
+  <div class="preferences">
+  <h4>操作與顯示</h4>
+  <label><span>單點吸血<small>點一下吸一滴，再點一下可中斷</small></span><input id="toggleFeed" type="checkbox"></label>
+  <label><span>同鍵閃避<small>開啟單點吸血，遇襲再按原鍵閃避</small></span><input id="sameKey" type="checkbox"></label>
+  <label><span>左手操作<small>水滴與閃避靠左，搖桿靠右</small></span><input id="lefty" type="checkbox"></label>
+  <label><span>高對比提示<small>加深文字底色，強化目標輪廓</small></span><input id="contrast" type="checkbox"></label>
+  <label><span>放大提示<small>加大操作提示、倒數和教學文字</small></span><input id="large" type="checkbox"></label>
+  <label><span>減少動態效果<small id="motionNote">關閉鏡頭晃動、尾流與競速殘影</small></span><input id="still" type="checkbox"></label>
+  <label><span>省電模式<small>降低 3D 解析度與陰影更新頻率，保留警戒特效</small></span><input id="economy" type="checkbox"></label>
+  <h4>空間音效</h4>
+  <label><span>開啟音效</span><input id="enabled" type="checkbox"></label>
+  <label><span>單聲道<small>兩耳都能聽到完整提示</small></span><input id="mono" type="checkbox"></label>
+  <label class="slider"><span>環境與振翅聲<small>不影響警報與得分音效</small></span><input aria-label="環境與振翅聲" id="level" type="range" min="0" max="100" step="5"><output for="level"></output></label>
+  <label class="slider"><span>提示與警報聲<small>警戒、追月與得分音效</small></span><input aria-label="提示與警報聲" id="cues" type="range" min="0" max="100" step="5"><output for="cues"></output></label>
+  <small id="saved"></small>
+  </div>
+ </div>
+</dialog>
+<dialog id="album" aria-labelledby="albumTitle">
+ <header><svg aria-hidden="true"><use href="#star"/></svg><h3 id="albumTitle">惡作劇圖鑑</h3>
+  <button id="closeAlbum" autofocus aria-label="關閉圖鑑"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+ </header>
+ <div id="albumPages" tabindex="0" role="region" aria-label="成就與收藏">
+  <p id="albumFacts"></p>
+  <h4>成就<small id="albumBadgeCount"></small></h4><ul id="albumBadges"></ul>
+  <h4>突變合體<small id="albumFusionCount"></small></h4><ul id="albumFusions"></ul>
+  <h4>隱藏招式<small id="albumRecipeCount"></small></h4><ul id="albumRecipes"></ul>
+ </div>
+</dialog>
+<script src="../game-efdb04c.js"></script>
+</body></html>
